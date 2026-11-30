@@ -1,0 +1,37 @@
+name: Advent of Code 2026
+
+on:
+  push:
+    branches: 
+      - main
+    paths:
+      - 2026/**
+      - 2026.Tests/**
+
+  pull_request:
+    paths:
+      - 2026/**
+      - 2026.Tests/**
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+        
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '11.0'
+          
+      - name: Restore dependencies
+        run: dotnet restore Advent-of-Code-2026.sln
+        
+      - name: Build project
+        run: dotnet build Advent-of-Code-2026.sln --no-restore
+        
+      - name: Run tests
+        working-directory: 2026.Tests
+        run: dotnet test --no-build
