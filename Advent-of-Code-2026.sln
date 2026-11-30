@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "2026", "2026/2026.csproj", "{4D3D1E5A-C1A2-4B9A-9AA3-4E8404A9A549}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "2026.Tests", "2026.Tests\2026.Tests.csproj", "{179ABEFD-19A4-4CF8-BF6C-467F04BC1873}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D3D1E5A-C1A2-4B9A-9AA3-4E8404A9A549}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D3D1E5A-C1A2-4B9A-9AA3-4E8404A9A549}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D3D1E5A-C1A2-4B9A-9AA3-4E8404A9A549}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D3D1E5A-C1A2-4B9A-9AA3-4E8404A9A549}.Release|Any CPU.Build.0 = Release|Any CPU
+		{179ABEFD-19A4-4CF8-BF6C-467F04BC1873}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{179ABEFD-19A4-4CF8-BF6C-467F04BC1873}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{179ABEFD-19A4-4CF8-BF6C-467F04BC1873}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{179ABEFD-19A4-4CF8-BF6C-467F04BC1873}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
