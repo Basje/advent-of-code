@@ -26,5 +26,6 @@ public class Day01 : Solution<List<int>>
             .GroupBy(x => x)
             .OrderBy(x => x.Count())
             .Take(3)
-            .Aggregate(1, (x, y) => x * y.Key);    }
+            .Aggregate(1, (x, y) => x * y.Key);    
+    }
 }
