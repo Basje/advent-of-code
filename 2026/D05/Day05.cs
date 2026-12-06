@@ -1,4 +1,3 @@
-using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
 
 namespace Basje.AdventOfCode.Y2026.D05;
@@ -16,7 +15,7 @@ public class Day05 : Solution<string[]>
             .ToArray();;
     }
 
-    protected override object SolvePart1(string[] buttons)
+    private List<Func<string, string>> ButtonsToPresses(string[] buttons)
     {
         var buttonPresses = new List<Func<string, string>>();
 
@@ -34,14 +33,21 @@ public class Day05 : Solution<string[]>
                     => (int.Parse(display) * (button[1] - '0')).ToString(),
                 _ when Regex.IsMatch(button, @"^\/\d$") => display 
                     => (int.Parse(display) / (button[1] - '0')).ToString(),
-                _ when Regex.IsMatch(button, @"^\d\-\>\d$") => display 
+                _ when Regex.IsMatch(button, @"^\d\-\>\d$") => display
                     => display.Replace(button[0], button[3]),
-                _ 
+                _
                     => throw new NotImplementedException(),
             };
-            
+
             buttonPresses.Add(press);
         }
+
+        return buttonPresses;
+    }
+
+    protected override object SolvePart1(string[] buttons)
+    {
+        var buttonPresses = ButtonsToPresses(buttons);
 
         buttonPresses.Add(display => display);
 
@@ -57,17 +63,41 @@ public class Day05 : Solution<string[]>
                     display = buttonPresses[button1](display);
                     display = buttonPresses[button2](display);
                     display = buttonPresses[button3](display);
-                    display = display == "" ? "0" : display;
                     numbers.Add(int.Parse(display));
                 }
             }
         }
-        
+
         return numbers.Distinct().Sum();
     }
 
     protected override object SolvePart2(string[] buttons)
     {
-        return "DUMMY";
+        var buttonPresses = ButtonsToPresses(buttons);
+        var possibleDisplays = new List<string>();
+        var intermediateDisplays = new List<string> { "0" };
+
+        while (intermediateDisplays.Count > 0)
+        {
+            possibleDisplays.AddRange(intermediateDisplays);
+
+            foreach (var display in intermediateDisplays.ToList())
+            {
+                foreach (var press in buttonPresses)
+                {
+                    intermediateDisplays.Add(press(display));
+                }
+            }
+
+            var newDisplays = intermediateDisplays
+                .Distinct()
+                .Except(possibleDisplays)
+                .Where(display => display.Length < 5)
+                .ToList();
+
+            intermediateDisplays = newDisplays;
+        }
+
+        return possibleDisplays.Distinct().Select(int.Parse).Sum();
     }
 }
